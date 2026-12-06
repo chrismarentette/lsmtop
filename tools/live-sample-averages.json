@@ -1,0 +1,68 @@
+{
+  "temperature_celsius": {
+    "avg": 90.67,
+    "min": 89.0,
+    "max": 93.0,
+    "samples": 15
+  },
+  "util_percent": {
+    "avg": 98.4,
+    "min": 88.8,
+    "max": 100.0,
+    "samples": 15
+  },
+  "memory_util_percent": {
+    "avg": 22.72,
+    "min": 22.71,
+    "max": 22.75,
+    "samples": 15
+  },
+  "fan_speed_percent": {
+    "avg": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "samples": 15
+  },
+  "power_draw_watts": {
+    "avg": 117.38,
+    "min": 97.14,
+    "max": 120.79,
+    "samples": 15
+  },
+  "memory_used": {
+    "avg": 118176262826.67,
+    "min": 118148300800.0,
+    "max": 118198632448.0,
+    "samples": 15
+  },
+  "memory_total": {
+    "avg": 130148204544.0,
+    "min": 130148204544.0,
+    "max": 130148204544.0,
+    "samples": 15
+  },
+  "swap_used": {
+    "avg": 7608467456.0,
+    "min": 7608467456.0,
+    "max": 7608467456.0,
+    "samples": 15
+  },
+  "swap_total": {
+    "avg": 17178820608.0,
+    "min": 17178820608.0,
+    "max": 17178820608.0,
+    "samples": 15
+  },
+  "load_1m": {
+    "avg": 2.13,
+    "min": 2.11,
+    "max": 2.19,
+    "samples": 15
+  },
+  "load_5m": {
+    "avg": 2.283,
+    "min": 2.28,
+    "max": 2.29,
+    "samples": 15
+  }
+}
