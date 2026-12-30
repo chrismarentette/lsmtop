@@ -1,0 +1,20 @@
+[
+ {
+  "id": 0,
+  "is_processing": true,
+  "n_ctx": 32768,
+  "n_prompt_tokens": 15210,
+  "n_prompt_tokens_processed": 15210,
+  "n_generated_tokens": 210,
+  "next_token": {
+   "token": 999,
+   "n_decoded": 210
+  }
+ },
+ {
+  "id": 1,
+  "is_processing": false,
+  "n_ctx": 32768,
+  "n_prompt_tokens": 0
+ }
+]

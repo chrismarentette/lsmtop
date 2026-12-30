@@ -1,0 +1,19 @@
+# TYPE sglang:prompt_tokens_total counter
+sglang:prompt_tokens_total{engine_type="unified",is_streaming="false",model_name="qwen/qwen2.5-0.5b-instruct"} 961.0
+sglang:prompt_tokens_total{engine_type="unified",is_streaming="true",model_name="qwen/qwen2.5-0.5b-instruct"} 955.0
+# TYPE sglang:generation_tokens_total counter
+sglang:generation_tokens_total{engine_type="unified",is_streaming="false",model_name="qwen/qwen2.5-0.5b-instruct"} 2029.0
+sglang:generation_tokens_total{engine_type="unified",is_streaming="true",model_name="qwen/qwen2.5-0.5b-instruct"} 1858.0
+# TYPE sglang:token_usage gauge
+sglang:token_usage{engine_type="unified",model_name="qwen/qwen2.5-0.5b-instruct",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.28
+# TYPE sglang:cache_hit_rate gauge
+sglang:cache_hit_rate{engine_type="unified",model_name="qwen/qwen2.5-0.5b-instruct"} 0.825
+# TYPE sglang:num_running_reqs gauge
+sglang:num_running_reqs{engine_type="unified",model_name="qwen/qwen2.5-0.5b-instruct"} 2
+# TYPE sglang:num_queue_reqs gauge
+sglang:num_queue_reqs{engine_type="unified",model_name="qwen/qwen2.5-0.5b-instruct"} 1
+# TYPE sglang:time_to_first_token_seconds histogram
+sglang:time_to_first_token_seconds_sum{engine_type="unified",is_streaming="false",model_name="qwen/qwen2.5-0.5b-instruct"} 28.40
+sglang:time_to_first_token_seconds_bucket{le="0.1",model_name="qwen/qwen2.5-0.5b-instruct"} 20.0
+sglang:time_to_first_token_seconds_bucket{le="+Inf",model_name="qwen/qwen2.5-0.5b-instruct"} 25.0
+sglang:time_to_first_token_seconds_count{is_streaming="false",model_name="qwen/qwen2.5-0.5b-instruct"} 25.0

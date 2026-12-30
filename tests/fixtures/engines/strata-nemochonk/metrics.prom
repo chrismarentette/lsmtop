@@ -1,0 +1,33 @@
+# HELP llamacpp:prompt_tokens_total Number of prompt tokens processed, excluding cached tokens
+# TYPE llamacpp:prompt_tokens_total counter
+llamacpp:prompt_tokens_total 4096
+# HELP llamacpp:prompt_seconds_total Total time spent processing prompts
+# TYPE llamacpp:prompt_seconds_total counter
+llamacpp:prompt_seconds_total 8.2
+# HELP llamacpp:tokens_predicted_total Number of generation tokens processed
+# TYPE llamacpp:tokens_predicted_total counter
+llamacpp:tokens_predicted_total 512
+# HELP llamacpp:tokens_predicted_seconds_total Total time spent generating tokens
+# TYPE llamacpp:tokens_predicted_seconds_total counter
+llamacpp:tokens_predicted_seconds_total 10.6
+# HELP llamacpp:n_decode_total Number of decode iterations run
+# TYPE llamacpp:n_decode_total counter
+llamacpp:n_decode_total 260
+# HELP llamacpp:kv_cache_usage_ratio Fraction of the KV cache in use
+# TYPE llamacpp:kv_cache_usage_ratio gauge
+llamacpp:kv_cache_usage_ratio 0.03125
+# HELP llamacpp:kv_cache_tokens Tokens currently held in the KV cache
+# TYPE llamacpp:kv_cache_tokens gauge
+llamacpp:kv_cache_tokens 4096
+# HELP llamacpp:requests_processing Number of requests currently being processed
+# TYPE llamacpp:requests_processing gauge
+llamacpp:requests_processing 1
+# HELP llamacpp:requests_deferred Number of requests waiting in the queue
+# TYPE llamacpp:requests_deferred gauge
+llamacpp:requests_deferred 0
+# HELP llamacpp:spec_decode_num_draft_tokens_total Draft tokens proposed by the MTP drafter
+# TYPE llamacpp:spec_decode_num_draft_tokens_total counter
+llamacpp:spec_decode_num_draft_tokens_total 2560
+# HELP llamacpp:spec_decode_num_accepted_tokens_total Draft tokens accepted by the target model
+# TYPE llamacpp:spec_decode_num_accepted_tokens_total counter
+llamacpp:spec_decode_num_accepted_tokens_total 1843

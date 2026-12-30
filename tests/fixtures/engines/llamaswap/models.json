@@ -1,0 +1,27 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "model-c",
+   "object": "model",
+   "owned_by": "llama-swap",
+   "meta": {
+    "llamaswap": {
+     "type": "model",
+     "file": "qwen.gguf"
+    }
+   },
+   "status": {
+    "value": "loaded"
+   }
+  },
+  {
+   "id": "model-b",
+   "object": "model",
+   "owned_by": "llama-swap",
+   "status": {
+    "value": "unloaded"
+   }
+  }
+ ]
+}

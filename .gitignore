@@ -1,0 +1,11 @@
+/target
+**/*.snap.new
+frames/
+*.log
+.env
+__pycache__/
+
+# house task-queue + tooling artifacts (never committed)
+TASKS.md
+hooks/pre-push
+tools/traces/*-burst.jsonl

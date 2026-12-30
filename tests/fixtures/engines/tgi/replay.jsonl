@@ -1,0 +1,3 @@
+{"metrics": "tgi_batch_current_size 0\ntgi_queue_size 0\ntgi_request_generated_tokens_sum 1450\ntgi_request_input_length_sum 9800\n", "phase": "idle", "expect": {"gen": 1450.0, "prompt": 9800.0, "busy": false}}
+{"metrics": "tgi_batch_current_size 1\ntgi_queue_size 0\ntgi_request_generated_tokens_sum 1450\ntgi_request_input_length_sum 9800\n", "expect": {"gen": 1450.0, "prompt": 9800.0, "busy": true}}
+{"metrics": "tgi_batch_current_size 0\ntgi_queue_size 0\ntgi_request_generated_tokens_sum 1700\ntgi_request_input_length_sum 10312\n", "phase": "idle", "expect": {"gen": 1700.0, "prompt": 10312.0, "busy": false}}

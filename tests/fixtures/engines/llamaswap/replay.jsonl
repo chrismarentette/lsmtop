@@ -1,0 +1,1 @@
+{"metrics": "llamacpp:requests_processing 1\n", "models": {"object": "list", "data": [{"id": "m", "owned_by": "llama-swap", "status": {"value": "loaded"}}]}, "expect": {"native": true}}

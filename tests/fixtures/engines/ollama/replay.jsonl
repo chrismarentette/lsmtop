@@ -1,0 +1,2 @@
+{"/api/ps": {"models": [{"name": "gemma4", "model": "gemma4", "size": 6591830464, "size_vram": 5333539264, "expires_at": "2025-10-17T16:47:07Z", "context_length": 4096}]}, "expect": {"slots_len": 1, "busy": false, "kv": [0.0, 4096.0]}}
+{"/api/ps": {"models": []}, "expect": {"slots_len": 0}}

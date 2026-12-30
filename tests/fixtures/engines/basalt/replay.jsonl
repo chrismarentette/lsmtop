@@ -1,0 +1,1 @@
+{"metrics": "basalt_generation_tokens_total 1128410\nbasalt_prompt_tokens_total 88587064\nbasalt_prefix_cache_hit_tokens_total 80000000\n", "models": {"object": "list", "data": [{"id": "Qwen4-35B-A3B", "owned_by": "basalt", "status": {"value": "loaded"}}]}, "expect": {"native": true, "gen": 1128410.0, "prompt": 8587064.0}}

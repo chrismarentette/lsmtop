@@ -1,0 +1,1 @@
+{"metrics": "llamacpp:tokens_predicted_total 91337\nllamacpp:prompt_tokens_total 187440\n", "expect": {"native": true, "gen": 91337.0, "prompt": 187440.0}}

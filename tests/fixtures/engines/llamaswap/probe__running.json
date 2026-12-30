@@ -1,0 +1,9 @@
+{
+ "running": [
+  {
+   "model": "model-c",
+   "state": "ready",
+   "proxy": "http://localhost:18103/"
+  }
+ ]
+}

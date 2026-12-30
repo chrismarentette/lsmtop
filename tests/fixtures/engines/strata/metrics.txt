@@ -1,0 +1,20 @@
+# TYPE strata:generation_tokens_total counter
+strata:generation_tokens_total{model_name="qwen3-32b"} 4200
+# TYPE strata:prompt_tokens_total counter
+strata:prompt_tokens_total{model_name="qwen3-32b"} 12000
+# TYPE strata:prefix_cache_hits_total counter
+strata:prefix_cache_hits_total{model_name="qwen3-32b"} 3000
+# TYPE strata:request_decode_time_seconds_sum counter
+strata:request_decode_time_seconds_sum{model_name="qwen3-32b"} 60.0
+# TYPE strata:request_prefill_time_seconds_sum counter
+strata:request_prefill_time_seconds_sum{model_name="qwen3-32b"} 10.0
+# TYPE strata:num_requests_running gauge
+strata:num_requests_running{model_name="qwen3-32b"} 1
+# TYPE strata:num_requests_waiting gauge
+strata:num_requests_waiting{model_name="qwen3-32b"} 0
+# TYPE strata:kv_cache_usage_perc gauge
+strata:kv_cache_usage_perc{model_name="qwen3-32b"} 0.25
+# TYPE strata:spec_decode_num_draft_tokens_total counter
+strata:spec_decode_num_draft_tokens_total{model_name="qwen3-32b"} 800
+# TYPE strata:spec_decode_num_accepted_tokens_total counter
+strata:spec_decode_num_accepted_tokens_total{model_name="qwen3-32b"} 600

@@ -1,0 +1,11 @@
+{
+ "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "model_sha": null,
+ "model_dtype": "bfloat16",
+ "model_type": "llama",
+ "revision": "main",
+ "tokenizer_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "max_input_length": 1024,
+ "max_total_tokens": 2048,
+ "max_batch_prefill_tokens": 4096
+}

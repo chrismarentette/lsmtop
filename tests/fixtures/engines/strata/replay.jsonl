@@ -1,0 +1,2 @@
+{"t":0,"metrics":{"strata:generation_tokens_total":4200,"strata:prompt_tokens_total":12000,"strata:prefix_cache_hits_total":3000,"strata:num_requests_running":1,"strata:kv_cache_usage_perc":0.25}}
+{"t":1,"metrics":{"strata:generation_tokens_total":4270,"strata:prompt_tokens_total":12500,"strata:prefix_cache_hits_total":3100,"strata:num_requests_running":1,"strata:kv_cache_usage_perc":0.26}}

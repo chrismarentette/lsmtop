@@ -1,0 +1,12 @@
+{
+ "version": "0.13.0",
+ "loaded_context": null,
+ "model_name": "MythoMax-L2-13B",
+ "model_info": {
+  "name": "MythoMax-L2-13B",
+  "backend": "exllamav3",
+  "type": "llm"
+ },
+ "gpu_layers": 35,
+ "max_seq_len": 8192
+}

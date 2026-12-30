@@ -1,0 +1,8 @@
+# TYPE basalt_generation_tokens_total counter
+basalt_generation_tokens_total{model_name="Qwen4-35B-A3B"} 1128410
+basalt_decode_seconds_total{model_name="Qwen4-35B-A3B"} 21008.5
+basalt_prompt_tokens_total{model_name="Qwen4-35B-A3B"} 88587064
+basalt_prefix_cache_hit_tokens_total{model_name="Qwen4-35B-A3B"} 80000000
+basalt_prompt_seconds_total{model_name="Qwen4-35B-A3B"} 4818.9
+basalt_requests_running{model_name="Qwen4-35B-A3B"} 1
+basalt_requests_waiting{model_name="Qwen4-35B-A3B"} 0

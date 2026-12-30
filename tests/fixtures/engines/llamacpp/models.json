@@ -1,0 +1,11 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "gemma-3-27b-qat",
+   "object": "model",
+   "created": 1766000000,
+   "owned_by": "llamacpp"
+  }
+ ]
+}

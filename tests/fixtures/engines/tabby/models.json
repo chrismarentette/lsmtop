@@ -1,0 +1,11 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "mythomax-l2-13b",
+   "object": "model",
+   "created": 1766000000,
+   "owned_by": "ExLlamaV3"
+  }
+ ]
+}
