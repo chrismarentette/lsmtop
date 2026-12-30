@@ -1,0 +1,11 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "meta-llama-3.1-8b-instruct",
+   "object": "model",
+   "created": 1766000000,
+   "owned_by": "lmstudio-ai"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# Exemplar ExLlamaV3-flavoured names (pattern-aliased; spellings drift between releases)
+tabbyapi_request_count 34
+exllamav3_tokens_generated_total 91234
+exllamav3_prompt_tokens_total 40210
+exllamav3_max_context_length 8192
+exllamav3_current_context_length 3010
+exllamav3_vram_free_bytes 1073741824

@@ -1,0 +1,17 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "Qwen4-35B-A3B",
+   "object": "model",
+   "created": 1766000000,
+   "owned_by": "basalt",
+   "status": {
+    "value": "loaded"
+   },
+   "meta": {
+    "n_ctx": 262144
+   }
+  }
+ ]
+}

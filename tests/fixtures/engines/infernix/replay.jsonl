@@ -1,0 +1,2 @@
+{"t":0,"metrics":{"infernix_prefill_tokens_total":9000,"infernix_generation_tokens_total":1800,"infernix_decode_rounds_total":450}}
+{"t":1,"metrics":{"infernix_prefill_tokens_total":9200,"infernix_generation_tokens_total":1860,"infernix_decode_rounds_total":465}}

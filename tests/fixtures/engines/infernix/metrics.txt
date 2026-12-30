@@ -1,0 +1,10 @@
+# TYPE infernix_prefill_tokens_total counter
+infernix_prefill_tokens_total 9000
+# TYPE infernix_generation_tokens_total counter
+infernix_generation_tokens_total 1800
+# TYPE infernix_spec_decode_draft_tokens_total counter
+infernix_spec_decode_draft_tokens_total 500
+# TYPE infernix_spec_decode_accepted_tokens_total counter
+infernix_spec_decode_accepted_tokens_total 375
+# TYPE infernix_decode_rounds_total counter
+infernix_decode_rounds_total 450

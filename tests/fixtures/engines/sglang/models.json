@@ -1,0 +1,11 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "qwen/qwen2.5-0.5b-instruct",
+   "object": "model",
+   "created": 1766000000,
+   "owned_by": "local"
+  }
+ ]
+}

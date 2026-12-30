@@ -1,0 +1,11 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "gemma4",
+   "object": "model",
+   "created": 1766000000,
+   "owned_by": "ollama"
+  }
+ ]
+}

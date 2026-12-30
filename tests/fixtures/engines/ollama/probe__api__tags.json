@@ -1,0 +1,24 @@
+{
+ "models": [
+  {
+   "name": "gemma4",
+   "model": "gemma4",
+   "size": 6591830464,
+   "details": {
+    "family": "gemma4",
+    "parameter_size": "8.0B",
+    "quantization_level": "Q4_K_M"
+   }
+  },
+  {
+   "name": "qwen2.5:7b",
+   "model": "qwen2.5:7b",
+   "size": 4683087360,
+   "details": {
+    "family": "qwen2",
+    "parameter_size": "7.6B",
+    "quantization_level": "Q4_K_M"
+   }
+  }
+ ]
+}

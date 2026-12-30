@@ -1,0 +1,19 @@
+# TYPE tgi_request_count counter
+tgi_request_count 12
+# TYPE tgi_request_success counter
+tgi_request_success 11
+# TYPE tgi_request_generated_tokens histogram
+tgi_request_generated_tokens_count 12
+tgi_request_generated_tokens_sum 1450
+# TYPE tgi_request_input_length histogram
+tgi_request_input_length_count 12
+tgi_request_input_length_sum 9800
+# TYPE tgi_batch_current_size gauge
+tgi_batch_current_size 1
+# TYPE tgi_batch_current_max_tokens gauge
+tgi_batch_current_max_tokens 2048
+# TYPE tgi_queue_size gauge
+tgi_queue_size 2
+# TYPE tgi_batch_forward_duration histogram
+tgi_batch_forward_duration_bucket{method="decode",le="0.1"} 40
+tgi_batch_forward_duration_sum{method="decode"} 2.9

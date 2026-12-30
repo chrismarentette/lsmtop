@@ -1,0 +1,2 @@
+{"/api/v0/models": {"data": [{"id": "a", "type": "llm", "state": "loaded", "max_context_length": 131072}, {"id": "b", "type": "llm", "state": "not-loaded", "max_context_length": 8192}]}, "expect": {"slots_len": 1, "busy": false, "kv": [0.0, 131072.0]}}
+{"/api/v0/models": {"data": [{"id": "a", "type": "llm", "state": "not-loaded", "max_context_length": 131072}]}, "expect": {"slots_len": 0}}

@@ -1,0 +1,14 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "tgi",
+   "object": "model",
+   "created": 1766000000,
+   "owned_by": "tgi",
+   "max_input_tokens": 1024,
+   "max_output_tokens": 1024,
+   "max_total_tokens": 2048
+  }
+ ]
+}
