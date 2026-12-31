@@ -634,6 +634,9 @@ pub fn aggregate_kv_pct(
     }
 }
 
+/// Upper bound for a plausible speculative draft length / verify step.
+const MAX_SPEC_DRAFT_LEN: f64 = 32.0;
+
 /// Compute speculative decoding acceptance percentage (clamped to `0.0..=100.0`)
 /// and mean draft length (guarded to `(0.0, 32.0]`).
 pub fn spec_decode_metrics(
@@ -659,13 +662,29 @@ pub fn spec_decode_metrics(
                 .or_else(|| m.get("basalt_mean_draft_length"))
         })
         .copied()
-        .filter(|v| v.is_finite() && *v > 0.0 && *v <= 32.0);
+        .filter(|v| v.is_finite() && *v > 0.0 && *v <= MAX_SPEC_DRAFT_LEN);
     let ratio_dl = metrics
         .and_then(|m| m.get("llamacpp:spec_decode_num_drafts_total"))
         .copied()
-        .filter(|n| n.is_finite() && *n > 0.0 && ac > 0.0)
+        // Reject a drafts_total that cannot be a verification-step count
+        // (id:a6f085): the DeepSeek-V4.1 DSpark 6-field BDONE frontend path
+        // counts one "draft" per request when verify_steps is absent, so
+        // draft_tokens_total / drafts_total explodes past any real draft
+        // length. Refuse the bogus parenthetical (e.g. 3799/24 = 158.3)
+        // instead of trusting a per-request denominator.
+        .filter(|n| n.is_finite() && *n > 0.0 && ac.is_finite() && ac > 0.0)
+        .filter(|n| {
+            if d.is_finite() && d > 0.0 {
+                let offered_per_step = d / *n;
+                offered_per_step.is_finite()
+                    && offered_per_step > 0.0
+                    && offered_per_step <= MAX_SPEC_DRAFT_LEN
+            } else {
+                true
+            }
+        })
         .map(|n| ac / n)
-        .filter(|v| v.is_finite() && *v > 0.0 && *v <= 32.0);
+        .filter(|v| v.is_finite() && *v > 0.0 && *v <= MAX_SPEC_DRAFT_LEN);
     (acc, direct_dl.or(ratio_dl))
 }
 
@@ -2612,7 +2631,34 @@ mod kv_dual_mode_tests {
         // direct_dl out-of-range (40.0) falls back to valid ratio_dl (4.0)
         m.insert("basalt_draft_len".to_string(), 40.0);
         m.insert("llamacpp:spec_decode_num_accepted_tokens_total".to_string(), 40.0);
+        m.insert("llamacpp:spec_decode_num_draft_tokens_total".to_string(), 40.0);
         m.insert("llamacpp:spec_decode_num_drafts_total".to_string(), 10.0);
         assert_eq!(spec_decode_metrics(Some(&m)).1, Some(4.0));
+
+        // id:a6f085 — DSV4.1 DSpark 6-field BDONE path: drafts_total counts
+        // requests (24), not verify steps. Accepted/drafts = 3799/24 = 158.3
+        // must never surface as draft_len; the acceptance % (against drafted
+        // tokens) stays exact and clamped.
+        let mut dsv = HashMap::new();
+        dsv.insert("llamacpp:spec_decode_num_draft_tokens_total".to_string(), 5031.0);
+        dsv.insert("llamacpp:spec_decode_num_accepted_tokens_total".to_string(), 3799.0);
+        dsv.insert("llamacpp:spec_decode_num_drafts_total".to_string(), 24.0);
+        let (acc, dl) = spec_decode_metrics(Some(&dsv));
+        assert_eq!(dl, None, "per-request drafts_total must not yield 158.3 draft_len");
+        assert!((acc.unwrap() - 75.51).abs() < 0.05, "acc = {acc:?}");
+
+        // Even when accepted/drafts happens to look plausible (<=32), a
+        // draft_tokens/drafts ratio above any real draft length proves the
+        // denominator is per-request and must still suppress the parenthetical.
+        dsv.insert("llamacpp:spec_decode_num_accepted_tokens_total".to_string(), 300.0);
+        dsv.insert("llamacpp:spec_decode_num_draft_tokens_total".to_string(), 4800.0);
+        dsv.insert("llamacpp:spec_decode_num_drafts_total".to_string(), 24.0);
+        assert_eq!(spec_decode_metrics(Some(&dsv)).1, None);
+
+        // Legitimate per-step counters (draft_tokens/drafts <= 32) still work.
+        dsv.insert("llamacpp:spec_decode_num_accepted_tokens_total".to_string(), 288.0);
+        dsv.insert("llamacpp:spec_decode_num_draft_tokens_total".to_string(), 384.0);
+        dsv.insert("llamacpp:spec_decode_num_drafts_total".to_string(), 96.0);
+        assert_eq!(spec_decode_metrics(Some(&dsv)).1, Some(3.0));
     }
 }

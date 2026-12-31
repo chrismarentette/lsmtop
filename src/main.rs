@@ -1838,10 +1838,13 @@ fn tel_marker(t: lsmtop::sampling::TelState) -> &'static str {
 }
 
 fn format_accept_cell(acc: Option<f64>, draft_len: Option<f64>, wide: bool) -> String {
+    // id:a6f085: clamp at the display boundary too (0..=100%) and refuse a
+    // non-finite/implausible draft length (a per-request drafts counter can
+    // produce e.g. 158.3; never paint that into the ACCEPT cell).
+    let acc = acc.filter(|a| a.is_finite()).map(|a| a.clamp(0.0, 100.0));
+    let draft_len = draft_len.filter(|dl| dl.is_finite() && *dl > 0.0 && *dl <= 32.0);
     match (acc, draft_len) {
-        (Some(a), Some(dl)) if wide && dl.is_finite() && dl > 0.0 => {
-            format!("{a:.0}% ({dl:.1})")
-        }
+        (Some(a), Some(dl)) if wide => format!("{a:.0}% ({dl:.1})"),
         (Some(a), _) => format!("{a:.0}%"),
         (None, _) => "\u{2014}".into(),
     }
@@ -3008,6 +3011,18 @@ mod cell_format_tests {
         assert_eq!(super::table_cells_for_width(&r, None, true)[8], "75% (3.4)");
         r.draft_len = None;
         assert_eq!(super::table_cells_for_width(&r, None, true)[8], "75%");
+    }
+
+    #[test]
+    fn accept_cell_clamps_over_100_and_guards_draft_len() {
+        // id:a6f085 — display-layer defense: never paint >100% or a bogus
+        // DSV4.1 DSpark per-request draft-length ratio (158.3) in ACCEPT.
+        assert_eq!(super::format_accept_cell(Some(158.3), None, false), "100%");
+        assert_eq!(super::format_accept_cell(Some(-5.0), None, false), "0%");
+        assert_eq!(super::format_accept_cell(Some(f64::NAN), None, false), "\u{2014}");
+        assert_eq!(super::format_accept_cell(Some(75.0), Some(158.3), true), "75%");
+        assert_eq!(super::format_accept_cell(Some(75.0), Some(f64::INFINITY), true), "75%");
+        assert_eq!(super::format_accept_cell(Some(75.0), Some(3.4), true), "75% (3.4)");
     }
 }
 
